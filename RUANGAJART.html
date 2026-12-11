@@ -1,0 +1,167 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>RUANGAJART</title>
+<meta name="claude:search" content="Website belajar seni rupa (SBdP) untuk SD kelas 1–6, proyek percontohan SD Muhammadiyah 12 Pamulang. Berisi materi, praktik, latihan soal, ide artcraft, galeri karya, dan kuis seni interaktif.">
+<link href="https://fonts.googleapis.com/css2?family=Grandstander:wght@600;800&family=Plus+Jakarta+Sans:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#fbfaf4;--card:#fff;--soft:#eeefea;--ink:#212925;--g:#00793a;--on:#fff;--mint:#c8f3d5;--sun:#ffd25c;--peach:#ffd9bd;color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#161c19;--card:#212925;--soft:#2c3631;--ink:#f3f4ee;--g:#4bd487;--on:#10201a;--mint:#1e4a33;--sun:#8a6a12;--peach:#6b432a;color-scheme:dark}}
+:root[data-theme=dark]{--bg:#161c19;--card:#212925;--soft:#2c3631;--ink:#f3f4ee;--g:#4bd487;--on:#10201a;--mint:#1e4a33;--sun:#8a6a12;--peach:#6b432a;color-scheme:dark}
+*{box-sizing:border-box}html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.65 'Plus Jakarta Sans',sans-serif;overflow-x:hidden}
+h1,h2,h3,.logo{font-family:Grandstander,cursive;line-height:1.1;margin:0 0 .4em}
+h1{font-size:clamp(2.4rem,7vw,4.8rem);font-weight:800}h2{font-size:clamp(1.6rem,4vw,2.3rem)}h3{font-size:1.25rem}
+a{color:inherit;text-decoration:none}svg{display:block;width:100%;height:auto}
+header,main,footer{max-width:1120px;margin:auto;padding:16px 20px}
+header{display:flex;justify-content:space-between;align-items:center}.logo{font-size:1.5rem;margin:0;color:var(--g)}
+nav{display:flex;gap:4px}nav a{padding:8px 16px;border-radius:99px;font-weight:700;font-size:.9rem}nav a.on{background:var(--g);color:var(--on)}
+section{margin:0 0 72px}
+.btn{display:inline-block;border:2px solid var(--g);background:var(--g);color:var(--on);border-radius:99px;padding:11px 22px;font:700 .95rem 'Plus Jakarta Sans',sans-serif;cursor:pointer}
+.alt{background:transparent;color:var(--ink)}
+.row{display:flex;gap:10px;flex-wrap:wrap;margin:16px 0}
+.grid{display:grid;gap:18px;grid-template-columns:repeat(auto-fill,minmax(min(260px,100%),1fr))}
+.card{display:block;background:var(--card);border-radius:26px;overflow:hidden;border:1px solid var(--soft);transition:transform .2s;color:inherit;text-align:left;padding:0;font:inherit}
+a.card:hover,button.card:hover{transform:translateY(-4px) rotate(-.6deg)}button.card{cursor:pointer;width:100%}
+.pad{padding:18px 20px}.pad p{margin:0 0 8px}
+.hero{display:grid;grid-template-columns:1fr 1.15fr;gap:32px;align-items:center}
+.frame{border-radius:46% 54% 30px 30px/30% 36% 30px 30px;overflow:hidden;border:10px solid var(--card);box-shadow:14px 14px 0 var(--sun);transform:rotate(1.5deg)}
+.band{background:var(--mint);border-radius:36px;padding:36px 28px}
+.tabs button.alt{border-color:var(--soft)}
+.art{border-radius:20px;overflow:hidden;max-width:420px}
+.opt{display:block;width:100%;margin:8px 0;padding:13px 16px;border:2px solid var(--soft);border-radius:16px;background:var(--card);color:var(--ink);font:inherit;text-align:left;cursor:pointer}
+.opt.ok{background:var(--mint);border-color:var(--g)}.opt.no{background:var(--peach)}
+select{font:inherit;padding:9px 14px;border-radius:99px;border:2px solid var(--soft);background:var(--card);color:var(--ink);max-width:100%}
+.mason{columns:4 220px;column-gap:16px}.mason>*{break-inside:avoid;margin-bottom:16px}
+dialog{border:0;border-radius:24px;padding:0;width:min(640px,92vw);background:var(--card);color:var(--ink)}dialog::backdrop{background:#000b}
+.empty{text-align:center;background:var(--soft);border-radius:30px;padding:48px 20px}
+.quiz{max-width:560px;margin:auto}progress{width:100%;accent-color:var(--g)}
+:focus-visible{outline:3px solid #e8850c;outline-offset:2px}
+@media(max-width:760px){.hero{grid-template-columns:1fr}body{padding-bottom:76px}
+nav{position:fixed;left:0;right:0;bottom:0;background:var(--card);justify-content:space-around;padding:10px 4px calc(10px + env(safe-area-inset-bottom,0px));z-index:5;border-top:1px solid var(--soft)}nav a{padding:6px 9px;font-size:.78rem}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<header><a class="logo" href="#home">RUANGAJART</a><nav id="nav"></nav></header>
+<main id="app">Menyiapkan studio…</main>
+<footer>RUANGAJART. Explore Art, Express Yourself!</footer>
+<dialog id="box"></dialog>
+<script>
+/* ===== 1. ILUSTRASI PLACEHOLDER (ganti dengan <img> foto karya) ===== */
+const C=(x,y,r,f)=>`<circle cx="${x}" cy="${y}" r="${r}" fill="${f}"/>`,P=(d,f,s='none',w=0)=>`<path d="${d}" fill="${f}" stroke="${s}" stroke-width="${w}" stroke-linecap="round"/>`;
+const SC=[
+ ['#aee0f5',C(320,60,38,'#ffc62e')+P('M0 220Q100 170 200 220T400 210V300H0Z','#48b86a')+P('M110 160h110v90H110Z','#fff3dc')+P('M95 165L165 100l70 65Z','#e8603c')+P('M150 205h30v45h-30Z','#7a5236')],
+ ['#fdf1d6',['#e5484d','#f78b2d','#ffd23f','#3fae5a','#3b82d6','#8b5cc7'].map((c,i)=>P(`M${50+i*18} 250a${150-i*18} ${150-i*18} 0 0 1 ${300-i*36} 0`,'none',c,17)).join('')+C(65,250,35,'#fff')+C(335,250,35,'#fff')],
+ ['#2f86b5',P('M90 150q80-100 180 0q-100 100-180 0Z','#ff9f2e')+P('M260 150l70-55v110Z','#e8603c')+C(135,135,12,'#fff')+C(135,135,5,'#222')+C(70,70,12,'#bfe8ff')+C(50,40,7,'#bfe8ff')+P('M0 265q50-30 100 0t100 0t100 0t100 0','none','#7be0a0',14)],
+ ['#e4f6d9',P('M200 150V290M200 240q60-50 80-10','none','#2f9150',10)+[0,1,2,3,4,5].map(i=>C(200+55*Math.cos(i),125+55*Math.sin(i),36,'#f06c8f')).join('')+C(200,125,34,'#ffd23f')],
+ ['#fffaf0',Array.from({length:90},(_,i)=>C(200+Math.cos(i*2.4)*i*1.6,150+Math.sin(i*2.4)*i*1.5,6+i%4*2,['#00934a','#ffb52e','#e8603c','#3b82d6'][i%4])).join('')],
+ ['#f4e3c3',P('M30 40h150v120H30Z','#3b82d6')+C(280,100,70,'#ffb52e')+P('M120 270l80-150 80 150Z','#00934a')+P('M290 190l90 20-25 75-85-20Z','#e8603c')],
+ ['#fff6e5',[0,1,2,3,4].map(i=>P(`M0 ${40+i*55}${i%2?'l50-35 50 35 50-35 50 35 50-35 50 35 50-35 50 35':'q50-45 100 0t100 0t100 0t100 0'}`,'none',['#212925','#e8603c','#00934a','#3b82d6','#f0a000'][i],9)).join('')]];
+const art=i=>`<svg viewBox="0 0 400 300" role="img" aria-label="Ilustrasi karya seni"><rect width="400" height="300" fill="${SC[i][0]}"/>${SC[i][1]}</svg>`;
+
+/* ===== 2. DATA KONTEN (mudah diedit) ===== */
+// bab: [judul, tujuan, penjelasan, unsur & prinsip, rangkuman, praktik, bahan, "langkah|langkah", gambar, soalPG[jawaban benar pertama], pernyataanBenarSalah, benar?]
+const BAB={
+'1-0':['Mengenal Titik dan Garis','Mengenali titik serta garis lurus, lengkung, dan zigzag.','Titik adalah tanda paling kecil. Titik yang dibuat berjajar rapat akan terlihat seperti garis.','Unsur: titik dan garis. Prinsip: irama, yaitu pengulangan yang teratur.','Garis bisa lurus, lengkung, atau zigzag.','Jalan-jalan Garis','Kertas, pensil, krayon','Buat titik awal dan titik akhir.|Hubungkan dengan garis lurus, lengkung, dan zigzag.|Warnai setiap garis berbeda.',6,['Garis yang naik turun tajam disebut garis…','Zigzag','Lurus','Lengkung'],'Titik yang berjajar rapat dapat membentuk garis.',1],
+'1-1':['Mengenal Bentuk Geometris','Mengenali lingkaran, segitiga, dan persegi.','Benda di sekitar kita punya bentuk. Roda berbentuk lingkaran, jendela sering berbentuk persegi.','Unsur: bidang. Prinsip: kesatuan.','Bentuk sederhana bisa disusun menjadi gambar.','Rumah dari Bentuk','Kertas, pensil, krayon','Gambar persegi untuk dinding.|Tambahkan segitiga untuk atap.|Gambar lingkaran sebagai matahari.',5,['Bentuk yang punya tiga sisi adalah…','Segitiga','Lingkaran','Persegi'],'Lingkaran memiliki empat sudut.',0],
+'1-2':['Mengenal Warna','Menyebutkan warna primer dan mencampurnya.','Warna primer adalah merah, kuning, dan biru. Campuran dua warna primer menghasilkan warna baru.','Unsur: warna. Prinsip: keselarasan.','Merah + kuning = jingga. Biru + kuning = hijau.','Eksperimen Warna','Cat air, kuas, gelas air, kertas','Teteskan dua warna primer.|Campur dengan kuas.|Tulis nama warna barunya.',1,['Biru dicampur kuning menjadi…','Hijau','Ungu','Jingga'],'Merah adalah warna primer.',1],
+'1-3':['Menggambar dan Mewarnai','Menggambar objek sederhana dan mewarnai dengan rapi.','Mulailah dari bentuk besar, lalu tambahkan bagian kecil.','Unsur: garis, bidang, warna. Prinsip: proporsi.','Sketsa dulu, tebalkan, lalu warnai.','Bunga Kesukaanku','Kertas, pensil, krayon','Gambar lingkaran di tengah.|Tambahkan kelopak dan batang.|Warnai searah.',3,['Langkah pertama menggambar adalah…','Membuat sketsa','Memajang karya','Menggunting kertas'],'Mewarnai searah membuat hasil lebih rapi.',1],
+'1-4':['Membuat Karya Kolase','Menyusun potongan bahan menjadi karya.','Kolase dibuat dengan menempel berbagai bahan pada satu bidang.','Unsur: tekstur dan bidang. Prinsip: komposisi.','Kolase = potong atau sobek, susun, tempel.','Kolase Kertas Warna','Kertas bekas, lem, kertas karton','Sobek kertas menjadi potongan kecil.|Susun di atas sketsa.|Tempel dengan lem.',5,['Karya dari tempelan berbagai bahan disebut…','Kolase','Patung','Lukisan'],'Kolase boleh memakai bahan bekas yang bersih.',1],
+'2-0':['Pola dan Irama','Membuat pola berulang.','Pola adalah susunan yang diulang, misalnya titik, garis, titik, garis.','Unsur: garis dan bentuk. Prinsip: irama.','Pengulangan teratur menghasilkan pola.','Gelang Pola','Strip kertas, spidol, lem','Pilih dua bentuk.|Ulangi bergantian.|Lem menjadi gelang.',6,['Susunan yang diulang teratur disebut…','Pola','Bayangan','Tekstur'],'Pola selalu acak.',0],
+'3-0':['Warna Panas dan Dingin','Membedakan warna panas dan dingin.','Merah, jingga, kuning terasa hangat. Biru, hijau, ungu terasa sejuk.','Unsur: warna. Prinsip: kontras.','Warna dapat membangun suasana.','Dua Suasana','Kertas, cat air, kuas','Lipat kertas jadi dua.|Lukis sisi kiri dengan warna panas.|Lukis sisi kanan dengan warna dingin.',0,['Manakah warna dingin?','Biru','Merah','Jingga'],'Kuning termasuk warna panas.',1],
+'4-0':['Tekstur','Mengenali tekstur nyata dan semu.','Tekstur nyata bisa diraba. Tekstur semu hanya terlihat kasar atau halus.','Unsur: tekstur. Prinsip: variasi.','Frotase memindahkan tekstur ke kertas.','Frotase Daun','Daun, kertas tipis, krayon','Letakkan daun di bawah kertas.|Gosok krayon perlahan.|Susun hasilnya.',3,['Teknik menggosok kertas di atas benda bertekstur disebut…','Frotase','Mozaik','Kolase'],'Tekstur nyata dapat diraba.',1],
+'5-0':['Gambar Ilustrasi','Membuat ilustrasi dari sebuah cerita.','Ilustrasi adalah gambar yang membantu menjelaskan cerita.','Unsur: garis, bentuk, warna. Prinsip: pusat perhatian.','Ilustrasi menonjolkan tokoh dan peristiwa.','Satu Adegan Cerita','Kertas, pensil, pensil warna','Pilih satu cerita.|Sketsa tokoh dan latar.|Warnai tokoh paling mencolok.',0,['Fungsi utama ilustrasi adalah…','Memperjelas cerita','Mengukur benda','Merekatkan kertas'],'Pusat perhatian membuat mata tertuju pada bagian penting.',1],
+'6-0':['Komposisi dan Keseimbangan','Menata objek secara seimbang.','Keseimbangan simetris sama di kedua sisi. Asimetris berbeda tetapi terasa seimbang.','Unsur: bentuk dan ruang. Prinsip: keseimbangan.','Komposisi adalah cara menata unsur seni.','Dua Komposisi','Kertas warna, gunting, lem','Gunting beberapa bentuk.|Susun secara simetris.|Susun ulang secara asimetris.',5,['Sisi kiri dan kanan yang sama disebut seimbang…','Simetris','Asimetris','Acak'],'Asimetris berarti pasti tidak seimbang.',0]};
+const JUDUL=[['Mengenal Titik dan Garis','Mengenal Bentuk Geometris','Mengenal Warna','Menggambar dan Mewarnai','Membuat Karya Kolase'],['Pola dan Irama','Mencetak Sederhana','Membentuk Plastisin'],['Warna Panas dan Dingin','Gambar Dekoratif','Karya Anyaman'],['Tekstur','Montase','Gambar Perspektif Sederhana'],['Gambar Ilustrasi','Karya Tiga Dimensi','Poster'],['Komposisi dan Keseimbangan','Reklame','Pameran Karya']];
+// craft: [nama, deskripsi, tujuan, bahan, teknik, "langkah", gambar]
+const CR=[['Dot Art','Gambar dari kumpulan titik.','Melatih kesabaran.','Spidol, cotton bud, cat','Pointilisme','Buat sketsa tipis.|Isi dengan titik.|Rapatkan titik di bagian gelap.',4],['Line Art','Berkarya dengan aneka garis.','Mengendalikan gerak tangan.','Kertas, spidol','Garis kontur','Gambar bentuk besar.|Isi dengan garis berbeda.|Tebalkan tepinya.',6],['Shape and Form','Menyusun bidang dan bentuk.','Mengenal 2D dan 3D.','Karton, gunting, lem','Susun bentuk','Gambar bentuk.|Gunting.|Susun menjadi objek.',5],['Coloring','Memberi warna pada gambar.','Memadukan warna.','Krayon, pensil warna','Gradasi','Pilih warna.|Warnai tipis ke tebal.|Baurkan batasnya.',3],['Drawing','Menggambar objek di sekitar.','Melatih pengamatan.','Pensil, kertas','Sketsa','Amati objek.|Buat bentuk dasar.|Tambahkan detail.',0],['Painting','Melukis dengan cat.','Berani berekspresi.','Cat air, kuas, kertas tebal','Sapuan basah','Basahi kertas.|Sapukan warna muda.|Tambahkan warna tua.',1],['Collage Art','Menempel aneka bahan.','Memanfaatkan bahan bekas.','Majalah bekas, lem','Sobek dan tempel','Kumpulkan bahan.|Susun.|Tempel.',5],['Paper Craft','Kerajinan dari kertas.','Melatih motorik halus.','Kertas lipat, gunting','Lipat dan gunting','Lipat kertas.|Bentuk sesuai pola.|Hias.',3],['3D Art','Karya yang punya volume.','Memahami ruang.','Plastisin atau tanah liat','Membentuk (modeling)','Lunakkan bahan.|Bentuk bagian utama.|Gabungkan detail.',2],['Mixed Media','Memadukan beberapa media.','Bereksperimen.','Cat, kertas, benang, lem','Campuran','Buat latar cat.|Tempel bahan.|Tambahkan garis spidol.',4]];
+// galeri: [judul, kelas, jenis, teknik, gambar]. Kosongkan [] untuk melihat empty state.
+const GAL=[['Rumahku',1,'2D','Mewarnai',0],['Pelangi',2,'2D','Melukis',1],['Ikan di Laut',3,'2D','Melukis',2],['Bunga Mekar',1,'2D','Mewarnai',3],['Taman Titik',4,'2D','Dot Art',4],['Susunan Bentuk',5,'Kriya','Kolase',5],['Irama Garis',6,'2D','Line Art',6],['Kolase Ceria',2,'Kriya','Kolase',5]];
+// kuis: [soal, benar, salah, salah, salah, gambar|warna]
+const QZ={'Guess the Color':[['Warna apakah ini?','Merah','Biru','Hijau','Kuning','#e5484d'],['Merah + kuning menjadi…','Jingga','Ungu','Hijau','Cokelat','#f78b2d'],['Manakah warna primer?','Biru','Hijau','Ungu','Jingga','#3b82d6'],['Warna komplementer merah adalah…','Hijau','Jingga','Merah muda','Cokelat','#3fae5a']],
+'Identify the Shape':[['Matahari di gambar berbentuk…','Lingkaran','Segitiga','Persegi','Bintang',0],['Atap rumah berbentuk…','Segitiga','Lingkaran','Oval','Persegi',0],['Dadu berbentuk…','Kubus','Bola','Tabung','Kerucut',5],['Bangun yang punya volume disebut…','Bentuk 3D','Garis','Titik','Bidang datar',5]],
+'Know Your Art Elements':[['Unsur utama gambar ini adalah…','Garis','Tekstur','Ruang','Gelap terang',6],['Unsur paling kecil adalah…','Titik','Garis','Bidang','Bentuk',4],['Kasar dan halus disebut…','Tekstur','Warna','Garis','Ruang',3],['Kesan jauh dan dekat berkaitan dengan…','Ruang','Titik','Irama','Tekstur',0]],
+'Guess the Art Technique':[['Gambar dari titik-titik memakai teknik…','Pointilis','Kolase','Anyam','Pahat',4],['Menempel potongan kertas disebut…','Kolase','Melukis','Mencetak','Membentuk',5],['Tempelan kepingan kecil sejenis disebut…','Mozaik','Frotase','Arsir','Pahat',5],['Garis-garis rapat untuk bayangan disebut…','Arsir','Plakat','Cetak','Anyam',6]],
+'Art Knowledge Challenge':[['Alat untuk melukis adalah…','Kuas','Palu','Jarum','Sendok',1],['Tempat mencampur cat disebut…','Palet','Kanvas','Easel','Sketsa',1],['Gambar rancangan awal disebut…','Sketsa','Poster','Patung','Relief',0],['Karya 3D contohnya…','Patung','Poster','Lukisan','Sketsa',2]]};
+
+/* ===== 3. TAMPILAN ===== */
+const $=s=>document.querySelector(s),app=$('#app'),mix=a=>[...a].sort(()=>Math.random()-.5);
+const load=k=>{try{return localStorage.getItem(k)}catch(e){return null}},save=(k,v)=>{try{localStorage.setItem(k,v)}catch(e){}};
+const card=(href,i,t,d,b)=>`<a class="card" href="#${href}">${art(i)}<div class="pad"><h3>${t}</h3><p>${d}</p>${b?`<span class="btn">${b}</span>`:''}</div></a>`;
+const grades=en=>`<div class="grid">${['Titik, garis, dan warna pertamaku','Bermain pola dan bentuk','Menjelajah suasana warna','Merasakan tekstur','Bercerita lewat gambar','Menata karya seperti seniman'].map((d,i)=>card('kelas-'+(i+1),[6,5,1,3,0,4][i],(en?'Grade ':'Kelas ')+(i+1),d,en?'Open lessons':'Buka materi')).join('')}</div>`;
+const empty=(t,h,l)=>`<div class="empty">${C&&'<h2>🎨</h2>'}<h3>${t}</h3><a class="btn" href="#${h}">${l}</a></div>`;
+const V={
+home:()=>`<section class="hero"><div><h1>Welcome to RUANGAJART!</h1><p>Tempat belajar, bereksplorasi, dan mengekspresikan kreativitas melalui seni.</p><h3>Explore Art, Express Yourself!</h3><div class="row"><a class="btn" href="#materi">Explore Learning</a><a class="btn alt" href="#gallery">Discover Artworks</a></div></div><div class="frame">${art(0)}</div></section>
+<section><h2>Explore Learning</h2>${grades(1)}</section><section><h2>Featured Artcraft</h2><p>Contoh ilustrasi, menunggu foto karya peserta didik.</p><div class="grid">${GAL.slice(1,4).map(g=>card('gallery',g[4],g[0],'Student Artwork, kelas '+g[1])).join('')}</div></section>
+<section class="grid">${[['Learn','Memahami konsep dasar seni rupa.'],['Create','Mengembangkan kreativitas melalui praktik.'],['Explore','Mengeksplorasi berbagai media dan teknik berkarya.']].map(x=>`<div class="band"><h2>${x[0]}</h2>${x[1]}</div>`).join('')}</section>
+<section class="band"><h2>Ready to Create Something Amazing?</h2><div class="row"><a class="btn" href="#materi">Explore Materials</a><a class="btn alt" href="#kuis">Main Art Quiz</a></div></section>`,
+materi:()=>`<h1>Learning Materials</h1><p>Pilih kelasmu.</p><section>${grades()}</section><section class="band"><h2>Art Quiz</h2><a class="btn" href="#kuis">Mulai kuis</a></section>`,
+kelas:g=>`<a href="#materi">‹ Semua kelas</a><h1>Kelas ${g}</h1><div class="grid">${JUDUL[g-1].map((t,i)=>{const k=g+'-'+i,s=load(k);return`<a class="card pad" href="#bab-${k}"><h3>Bab ${i+1}: ${t}</h3><p>${s?'Skor terakhir: '+s:BAB[k]?'Siap dipelajari':'Segera hadir'}</p></a>`}).join('')}</div>`,
+artcraft:()=>`<h1>Artcraft</h1><p>Pilih kegiatan, lalu mulai berkarya.</p><div class="grid">${CR.map((c,i)=>card('craft-'+i,c[6],c[0],c[1])).join('')}</div>`,
+craft:i=>{const c=CR[i];return`<a href="#artcraft">‹ Artcraft</a><h1>${c[0]}</h1><div class="art">${art(c[6])}</div><p>${c[1]}</p><h3>Tujuan berkarya</h3><p>${c[2]}</p><h3>Alat dan bahan</h3><p>${c[3]}</p><h3>Teknik</h3><p>${c[4]}</p><h3>Langkah praktik</h3>${ol(c[5])}`},
+gallery:()=>{const sel=(i,l,p='')=>`<select data-f="${i}" aria-label="${l}"><option value="">${l}</option>${[...new Set(GAL.map(g=>g[i]))].sort().map(v=>`<option value="${v}">${p+v}</option>`).join('')}</select>`;return`<h1>Gallery</h1><p>Ruang pamer SD Muhammadiyah 12 Pamulang. Gambar di bawah masih contoh.</p><div class="row">${sel(1,'Semua kelas','Kelas ')+sel(2,'Semua jenis')+sel(3,'Semua teknik')}</div><div id="gal"></div>`},
+about:()=>`<h1>A Creative Space for Young Artists.</h1><p>RUANGAJART merupakan ruang belajar digital yang dikembangkan sebagai sarana pendukung pembelajaran Seni Rupa/SBdP di sekolah dasar. Platform ini dirancang untuk membantu guru menghadirkan pembelajaran seni yang lebih menarik, eksploratif, dan berorientasi pada pengalaman berkarya peserta didik.</p><ul><li>Proyek percontohan SD Muhammadiyah 12 Pamulang.</li><li>Fokus pada pembelajaran seni rupa sekolah dasar.</li><li>Mendorong kreativitas, imajinasi, eksplorasi, dan apresiasi seni.</li><li>Media pendukung guru dalam mengembangkan pembelajaran Art/SBdP.</li></ul><div class="grid"><div class="band"><h2>Visi</h2>Menjadi ruang belajar seni yang membuat setiap anak berani berkarya.</div><div class="band"><h2>Misi</h2>Menyajikan materi yang mudah dipahami, mengajak praktik langsung, dan menumbuhkan sikap menghargai karya.</div></div>`,
+kuis:()=>`<div class="quiz"><h1>Art Quiz</h1><select id="lv" aria-label="Jenjang"><option value="2">Kelas 1–2</option><option value="3">Kelas 3–4</option><option value="4">Kelas 5–6</option></select><div id="q">${Object.keys(QZ).map(k=>`<button class="opt" data-q="${k}">${k}${load(k)?' (skor terakhir '+load(k)+')':''}</button>`).join('')}</div></div>`};
+const ol=s=>`<ol>${s.split('|').map(x=>`<li>${x}</li>`).join('')}</ol>`;
+
+/* ===== 4. BAB: Learn, Create, Practice ===== */
+function bab(g,i,tab=0){
+ const k=g+'-'+i,b=BAB[k];
+ let h=`<a href="#kelas-${g}">‹ Kelas ${g}</a><h2>${JUDUL[g-1][i]}</h2>`;
+ if(!b){app.innerHTML=h+empty('Materi bab ini sedang disiapkan.','kelas-'+g,'Pilih bab lain');return}
+ h+=`<div class="row tabs">${['Materi (Learn)','Praktik (Create)','Latihan (Practice)'].map((t,n)=>`<button class="btn ${n==tab?'':'alt'}" data-t="${n}">${t}</button>`).join('')}</div>`;
+ if(tab==0)h+=`<h3>Tujuan</h3><p>${b[1]}</p><div class="art">${art(b[8])}</div><p>${b[2]}</p><h3>Unsur dan prinsip</h3><p>${b[3]}</p><div class="band"><h3>Rangkuman</h3>${b[4]}</div>`;
+ if(tab==1)h+=`<h3>${b[5]}</h3><p>Tujuan: ${b[1]}</p><p>Alat dan bahan: ${b[6]}</p>${ol(b[7])}<h3>Contoh hasil</h3><div class="art">${art(b[8])}</div><p><a class="btn" href="#gallery">Lihat hasil karya</a></p>`;
+ const names={0:'Pemandangan',1:'Pelangi',2:'Ikan',3:'Bunga'};
+ const qs=[[b[9][0],b[9].slice(1)],['Benar atau salah: '+b[10],b[11]?['Benar','Salah']:['Salah','Benar']],['Unsur seni yang paling menonjol pada gambar ini?',['Titik','Garis','Bidang'],4],['Cocokkan gambar ini dengan namanya.',[names[i%4],names[(i+1)%4],names[(i+2)%4]],i%4]];
+ const why=[b[4],b[4],'Gambar ini tersusun dari banyak titik.','Perhatikan objek utama pada gambar.'];
+ if(tab==2)h+=qs.map((q,n)=>`<fieldset class="card pad" style="margin-bottom:14px"><p><b>${n+1}. ${q[0]}</b></p>${q[2]!=null?`<div class="art" style="max-width:240px">${art(q[2])}</div>`:''}${mix(q[1]).map(o=>`<label class="opt"><input type="radio" name="s${n}" value="${o}"> ${o}</label>`).join('')}<p id="w${n}"></p></fieldset>`).join('')+`<button class="btn" id="cek">Periksa jawaban</button><h2 id="hasil" aria-live="polite"></h2>`;
+ app.innerHTML=h;
+ app.querySelectorAll('[data-t]').forEach(x=>x.onclick=()=>bab(g,i,+x.dataset.t));
+ if(tab==2)$('#cek').onclick=()=>{
+  const a=qs.map((q,n)=>$(`[name=s${n}]:checked`));
+  if(a.includes(null)){$('#hasil').textContent='Jawab semua soal dulu, ya.';return}
+  let s=0;qs.forEach((q,n)=>{const ok=a[n].value==q[1][0];s+=ok;$('#w'+n).textContent=(ok?'✅ Benar. ':'❌ Jawaban benar: '+q[1][0]+'. ')+why[n]});
+  const skor=s*25;save(k,skor);$('#hasil').textContent=`Skormu ${skor} (${s} dari 4 benar)`;
+ };
+}
+
+/* ===== 5. ART QUIZ ===== */
+function quiz(k,lv,n=0,s=0){
+ const list=QZ[k].slice(0,lv<4?3:4),box=$('#q');
+ if(n==list.length){save(k,s+'/'+n);box.innerHTML=`<div class="empty"><h2>Skor ${s} dari ${n}</h2><p>${s==n?'Hebat, semuanya tepat!':s*2>=n?'Bagus! Sedikit lagi sempurna.':'Tetap semangat, coba sekali lagi!'}</p><button class="btn" id="again">Ulangi kuis</button> <a class="btn alt" href="#materi">Ke materi</a></div>`;$('#again').onclick=()=>quiz(k,lv);return}
+ const q=list[n],pic=q[5];
+ box.innerHTML=`<p>${k}. Soal ${n+1}/${list.length}, skor ${s}</p><progress max="${list.length}" value="${n}"></progress>${typeof pic=='string'?`<div style="height:140px;border-radius:20px;background:${pic}"></div>`:`<div class="art">${art(pic)}</div>`}<h3>${q[0]}</h3>${mix(q.slice(1,1+lv)).map(o=>`<button class="opt">${o}</button>`).join('')}<p id="fb" aria-live="polite"></p>`;
+ box.querySelectorAll('.opt').forEach(btn=>btn.onclick=()=>{
+  const ok=btn.textContent==q[1];
+  box.querySelectorAll('.opt').forEach(x=>{x.disabled=true;if(x.textContent==q[1])x.classList.add('ok')});
+  if(!ok)btn.classList.add('no');
+  $('#fb').innerHTML=`${ok?'Benar!':'Belum tepat. Jawabannya '+q[1]+'.'} <button class="btn" id="next">Lanjut</button>`;
+  $('#next').onclick=()=>quiz(k,lv,n+1,s+ok);
+ });
+}
+
+/* ===== 6. GALERI & ROUTER ===== */
+function gallery(){
+ const f=[...app.querySelectorAll('[data-f]')],list=GAL.filter(g=>f.every(x=>!x.value||g[x.dataset.f]==x.value));
+ $('#gal').innerHTML=list.length?`<div class="mason">${list.map((g,n)=>`<button class="card" data-i="${GAL.indexOf(g)}">${art(g[4]).replace('0 0 400 300',n%3?'0 0 400 300':'50 0 300 300')}<div class="pad"><h3>${g[0]}</h3>Student Artwork, kelas ${g[1]}</div></button>`).join('')}</div>`:`<div class="empty"><h3>Belum ada karya di pilihan ini.</h3><p>Ganti filter untuk melihat karya lain.</p></div>`;
+ app.querySelectorAll('[data-i]').forEach(b=>b.onclick=()=>{const g=GAL[b.dataset.i],d=$('#box');d.innerHTML=`${art(g[4])}<div class="pad"><h3>${g[0]}</h3><p>Student Artwork, kelas ${g[1]}. ${g[2]}, ${g[3]}.</p><p>Contoh deskripsi: ceritakan ide dan cara karya ini dibuat.</p><form method="dialog"><button class="btn">Tutup</button></form></div>`;d.showModal()});
+}
+function route(){
+ let [p,a,b]=(location.hash.slice(1)||'home').split('-');
+ if(!V[p]&&p!='bab')p='home';
+ if($('#box').open)$('#box').close();
+ if(p=='bab')bab(+a,+b);else app.innerHTML=V[p](a);
+ if(p=='gallery'){gallery();app.querySelectorAll('[data-f]').forEach(x=>x.onchange=gallery)}
+ if(p=='kuis')app.querySelectorAll('[data-q]').forEach(x=>x.onclick=()=>quiz(x.dataset.q,+$('#lv').value));
+ const on={kelas:'materi',bab:'materi',kuis:'materi',craft:'artcraft'}[p]||p;
+ $('#nav').innerHTML=['Home','Materi','Artcraft','Gallery','About'].map(t=>`<a href="#${t.toLowerCase()}" class="${t.toLowerCase()==on?'on':''}">${t}</a>`).join('');
+ scrollTo(0,0);
+}
+addEventListener('hashchange',route);route();
+</script>
+</body>
+</html>
